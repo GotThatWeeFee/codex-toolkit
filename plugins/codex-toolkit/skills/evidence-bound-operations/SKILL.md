@@ -22,6 +22,12 @@ State which of these categories supports each material conclusion:
 
 Do not infer evidence in one category from evidence in another. In particular, a source fix does not establish deployment, and historical logs do not establish current runtime behavior.
 
+## Scope Log Queries
+
+- Verify the query dialect, index or source, target environment, and observed field names and values. Use an explicit timezone and apply the incident or restart cutoff when it defines the relevant events.
+- Start with a minimal query for a known event. After confirming that the scope and time window return that event, add correlation IDs and narrower filters.
+- Label queries you have yet to run. Before drawing a conclusion from an empty result, verify the search scope and timezone conversion.
+
 ## Work Safely
 
 - Recheck time-sensitive state before acting; do not reuse dated environment identifiers, schedules, artifact paths, or operational conclusions as current facts.

@@ -81,13 +81,16 @@ Follow model-selection instructions only when supplied by the recipient. This sh
 ## Keep Formatting Consistent
 
 - Before editing, inspect applicable `.editorconfig`, formatter and analyzer settings, and nearby code. Preserve established indentation, braces, line breaks, and spacing in changed code.
+- Separate cohesive phases such as validation, transformation, external I/O, and result construction with blank lines. Keep related statements together; do not insert a blank line after every statement.
+- In statement-bodied C# methods, use braced, multiline guard clauses consistent with repository conventions. Do not compress conditions and returns onto one line to reduce the diff or line count.
+- Break deeply nested expressions into clearly named intermediate values when that makes the sequence easier to follow. Prefer local variables over new helpers or abstractions introduced solely for layout.
 - Format the changed files with the repository's configured formatter when that is a normal, available part of the workflow and does not cause unrelated changes. Review the resulting diff and remove incidental formatting churn.
 - If formatting rules are inconsistent or absent, use nearby conventions for the current change. For repository-wide style work, recommend or add a scoped `.editorconfig` after checking for an applicable parent file and existing tool configuration; do not overwrite an established policy or create conflicting defaults.
 
 ## Implement Conservatively
 
 - Make the minimum coherent code change that fully solves the request or bug without sacrificing the requested behavior. Prefer deleting or simplifying redundant code over adding layers.
-- Treat every new line, branch, helper, abstraction, dependency, configuration setting, and test fixture as requiring a concrete need. Do not add it merely for hypothetical reuse, completeness, symmetry, or style preference.
+- Treat every new behavior, branch, helper, abstraction, dependency, configuration setting, and test fixture as requiring a concrete need. Do not add it merely for hypothetical reuse, completeness, symmetry, or style preference. Minimal scope does not mean minimum line count: preserve readable spacing, braces, and logical grouping.
 - Express the behavior directly at the existing ownership boundary. Extend nearby code when it remains clear; extract a helper or introduce an abstraction only when it removes real duplication, clarifies a non-trivial concept, or is required by an existing convention.
 - Keep conditionals, error handling, validation, and tests no broader than the behavior being changed. Reuse established paths for cross-cutting concerns rather than reimplementing them.
 - Preserve public behavior and compatibility unless the user requests a breaking change.
@@ -109,7 +112,7 @@ Follow model-selection instructions only when supplied by the recipient. This sh
 
 1. Review the diff for accidental scope expansion and formatting noise.
 2. Choose relevant checks under the applicable AGENTS.md verification policy; run tests only when requested. Report any unperformed verification as a gap.
-3. Review new and changed C# members for complete XML tags, including inherited documentation, confirm the changed files follow the applicable formatting rules, and check added or affected inline comments against the final behavior and supported rationale.
+3. Review new and changed C# members for complete XML tags, including inherited documentation, confirm the changed files follow the applicable formatting rules and each changed method is easy to scan for logical phases, guards, and transformation steps, and check added or affected inline comments against the final behavior and supported rationale.
 4. Report verification performed, any failures, and any checks that could not be run.
 5. Summarize what changed, why it changed, remaining risks, and any decisions or follow-up work needed from the user.
 
