@@ -25,7 +25,7 @@ Use when context must move to another chat. Include only current, actionable con
 - Goal and acceptance.
 - Repository, worktree, branch, and revision when the work involves a checkout.
 - Dirty changes and ownership.
-- Approved decisions and business invariants.
+- Approved decisions and business invariants. Before drafting a handoff or updating a linked work item, reconcile both with the latest approved decisions. Replace superseded details and carry forward any open decisions explicitly.
 - Exact package, prompt, or effective configuration identity only when it affects the next action.
 - Completed changes and paths.
 - Evidence obtained and where it lives.

@@ -39,4 +39,6 @@ Do not infer evidence in one category from evidence in another. In particular, a
 
 For a change, verify the narrowest safe evidence chain available: source and any authorized test evidence, artifact identity, target configuration, then live behavior when authorized. Report each unavailable link as a verification gap, not as a passed check.
 
+For a test handoff targeting a deployed environment, include the exact target URL and the verified deployed artifact or revision. Cite the evidence that ties the artifact or revision to that target. If the deployed identity is unknown, say so explicitly.
+
 Present investigation findings, evidence boundaries, and remaining questions in the chat by default. Add a report to the project only when the user requests a durable repository artifact or the investigation results in a lasting change to project guidance. Keep sensitive or temporary evidence in appropriate ignored locations and link to it from chat rather than adding it to tracked project documentation.
