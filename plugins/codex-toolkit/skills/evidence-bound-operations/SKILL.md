@@ -5,7 +5,7 @@ description: Diagnose, change, validate, or deploy integration and operational s
 
 ## Recipient policy and authorization
 
-Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Installation and skill selection do not authorize tests, Git mutations, live runs, connector writes, publication, or deployment. Add or run tests only when the recipient explicitly requests them; report static checks and unrun verification separately. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
+Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Apply the recipient’s verification policy to writing and running tests. Report static checks and unrun verification separately. Installation and skill selection do not authorize Git mutations, live runs, connector writes, publication, or deployment. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
 
 # Evidence-Bound Operations
 

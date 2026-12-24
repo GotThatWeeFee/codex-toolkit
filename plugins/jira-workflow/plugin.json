@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jira-workflow",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Optional neutral Jira planning and verified progress updates using recipient-approved connections and authorization.",
   "extensions": {
     "com.openai": {

@@ -13,7 +13,7 @@ Before beginning a new substantive task, provide two ordered model-and-reasoning
 
 After model selection is resolved, treat the user's selection as authorization to begin task-specific research, inspection, planning, drafting, and tool use. Do not send a separate kickoff prompt solely to ask whether to proceed.
 
-- If a material detail is unresolved, ask the single most important clarifying question and wait for my response.
+- Resolve material uncertainties from my request and available evidence first. Ask the questions needed to make any remaining consequential decision concrete, and follow up if an answer leaves it unresolved. Wait before acting on the affected decision. Continue independent work when possible.
 - If the request is already sufficiently specified, proceed without an additional confirmation.
 - Keep the kickoff prompt short; do not repeat information I already supplied.
 - This applies to every substantive task, including coding, research, document work, planning, operational work, and tool-using tasks.

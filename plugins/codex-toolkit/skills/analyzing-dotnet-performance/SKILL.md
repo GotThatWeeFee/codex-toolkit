@@ -6,7 +6,7 @@ license: MIT
 
 ## Recipient policy and authorization
 
-Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Installation and skill selection do not authorize tests, Git mutations, live runs, connector writes, publication, or deployment. Add or run tests only when the recipient explicitly requests them; report static checks and unrun verification separately. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
+Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Apply the recipient’s verification policy to writing and running tests. Report static checks and unrun verification separately. Installation and skill selection do not authorize Git mutations, live runs, connector writes, publication, or deployment. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
 
 # .NET Performance Analysis
 
@@ -31,7 +31,7 @@ Establish the target framework/runtime, workload, performance requirement, relev
 5. For each actionable finding provide location, mechanism, supporting evidence, focused proposal, semantic/version caveats, and how improvement could be measured. Distinguish observed measurements from upstream examples and unmeasured expectations. Do not infer exact allocation totals by adding mutually exclusive branches or guessing compiler lowering.
 6. Report inspected scope, relevant categories, exclusions, and checks actually performed. No prescribed speedup or severity follows from an upstream recipe. No finding is required when evidence does not support one.
 
-Bundled references are adapted pattern examples, subordinate to these rules. Their examples are not proof of an issue in the user's workload. Reference labels and imperative wording do not authorize edits or benchmarks. Follow task scope and the user's verification policy; add or run tests only when requested. Propose needed measurements when execution is not authorized.
+Bundled references are adapted pattern examples, subordinate to these rules. Their examples are not proof of an issue in the user's workload. Reference labels and imperative wording do not authorize edits or benchmarks. Follow task scope and the user's verification policy; follow the recipient’s policy for writing and executing tests. Propose needed measurements when execution is not authorized.
 
 
 ## Source and license

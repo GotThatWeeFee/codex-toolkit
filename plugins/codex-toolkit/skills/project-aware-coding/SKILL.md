@@ -5,7 +5,7 @@ description: "Apply project-aware engineering standards to every coding task: cr
 
 ## Recipient policy and authorization
 
-Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Installation and skill selection do not authorize tests, Git mutations, live runs, connector writes, publication, or deployment. Add or run tests only when the recipient explicitly requests them; report static checks and unrun verification separately. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
+Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Apply the recipient’s verification policy to writing and running tests. Report static checks and unrun verification separately. Installation and skill selection do not authorize Git mutations, live runs, connector writes, publication, or deployment. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
 
 # Project-Aware Coding
 
@@ -41,7 +41,7 @@ Follow model-selection instructions only when supplied by the recipient. This sh
 
 - For explanation, review, status, or diagnosis requests, inspect and report without modifying code unless implementation is also requested.
 - For implementation requests, complete and verify the requested change without unnecessary pauses.
-- When requirements, acceptance criteria, desired behavior, or a consequential implementation choice are unclear, ask the user for clarification before choosing an interpretation. Do not guess or silently fill the gap with an assumption.
+- Derive acceptance criteria from the request, applicable contracts, and verified behavior that should be preserved. If a consequential expectation remains unclear, ask about the concrete scenarios and follow up until the answers are specific enough to act on. Hold the affected tests and implementation while those decisions are open. Continue independent work when possible.
 - Ask before making a consequential unrequested choice such as adding a dependency, changing a public API, modifying a database schema, changing authentication or authorization behavior, or introducing a breaking change.
 
 ## Establish Local Conventions
@@ -97,11 +97,18 @@ Follow model-selection instructions only when supplied by the recipient. This sh
 - Avoid speculative abstractions, premature dependencies, unrelated cleanup, broad reformatting, and comment or documentation churn. Documentation must still meet the repository's API requirements and explain non-obvious intent.
 - Follow the project's established approaches to nullability, async work, cancellation, disposal, logging, validation, exceptions, dependency injection, and security.
 - Handle edge cases at the same level of rigor as surrounding production code.
-- Follow the shared verification policy in the applicable AGENTS.md. When tests are requested, focus them on the changed behavior and repository conventions.
+- Follow the shared verification policy in the applicable AGENTS.md.
+
+## Write Behavior Tests First
+
+- For behavior changes and bug fixes, add or update focused automated tests by default. Prefer unit tests when they can establish the behavior through a supported entry point. Use existing coverage when it already establishes the intended behavior. Follow repository conventions and explain when a focused test is impractical.
+- Write the tests before changing production logic. Derive expected results from agreed acceptance criteria or a verified contract. Cover observable outcomes, including consequential boundaries and failure cases.
+- Run relevant isolated unit tests by default. For a new or changed behavior test, observe the expected failure before implementation and rerun the same assertions after implementation. If the project mixes unit and integration tests, verify the selected command or filter runs only the intended tests. Follow the applicable authorization rules for tests that may reach production or use a live service. A build, setup, or fixture error does not establish the behavior failure. For a behavior preserving refactor, characterization tests should pass before and after. Report any baseline or rerun you could not establish.
+- Add cases discovered during implementation as needed. Explain changes to existing expectations with the requirement or evidence that supports them.
 
 ## Diagnose and Protect Integrity
 
-- For defects, reproduce the failure or establish evidence for the root cause before changing code. When tests are requested, add a focused regression test when practical.
+- For defects, reproduce the failure or establish evidence for the root cause before changing code.
 - Never weaken, remove, skip, or rewrite a valid test merely to make a change pass. Prefer tests of observable behavior over implementation details.
 - Do not suppress compiler warnings, analyzer findings, type errors, or exceptions merely to obtain a passing result. Add only narrow, justified suppressions when required.
 - Identify generated code, migrations, generated API clients, and compiled assets. Modify their source or generator instead of generated output unless the repository explicitly requires direct edits.
@@ -111,7 +118,7 @@ Follow model-selection instructions only when supplied by the recipient. This sh
 ## Verify
 
 1. Review the diff for accidental scope expansion and formatting noise.
-2. Choose relevant checks under the applicable AGENTS.md verification policy; run tests only when requested. Report any unperformed verification as a gap.
+2. Choose and run checks within the applicable AGENTS.md verification policy and recipient authorization. Report any unperformed verification as a gap.
 3. Review new and changed C# members for complete XML tags, including inherited documentation, confirm the changed files follow the applicable formatting rules and each changed method is easy to scan for logical phases, guards, and transformation steps, and check added or affected inline comments against the final behavior and supported rationale.
 4. Report verification performed, any failures, and any checks that could not be run.
 5. Summarize what changed, why it changed, remaining risks, and any decisions or follow-up work needed from the user.

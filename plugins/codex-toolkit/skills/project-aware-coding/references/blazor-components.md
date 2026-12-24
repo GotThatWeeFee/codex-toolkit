@@ -10,7 +10,7 @@ Use for Razor component composition, parameters/events, lifecycle, state, async 
 - Perform DOM-dependent JS interop only once the element/interactive renderer is available, typically after render. Account for prerendering and circuit disconnection for the hosting model in use. Avoid unbounded render/interop loops and broad exception suppression.
 - Use stable keys for repeated stateful components when identity matters. Preserve focus, keyboard operation, labels, validation, semantic markup, and accessible loading/error feedback as part of the affected behavior. Avoid unrelated visual redesign.
 
-Inspect component and browser evidence at the scope authorized by the task. Source/build evidence alone does not establish browser behavior, render-mode correctness, or live-service success. Add or run tests only when requested; report browser verification that remains unperformed.
+Inspect component and browser evidence at the scope authorized by the task. Source/build evidence alone does not establish browser behavior, render-mode correctness, or live-service success. Follow the coding skill and recipient policy for writing and running tests. Report browser verification that remains unperformed.
 
 
 ## Source and license

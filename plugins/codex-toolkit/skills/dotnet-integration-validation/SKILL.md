@@ -5,7 +5,7 @@ description: Validate .NET integrations, unpublished package changes, external-s
 
 ## Recipient policy and authorization
 
-Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Installation and skill selection do not authorize tests, Git mutations, live runs, connector writes, publication, or deployment. Add or run tests only when the recipient explicitly requests them; report static checks and unrun verification separately. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
+Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Apply the recipient’s verification policy to writing and running tests. Report static checks and unrun verification separately. Installation and skill selection do not authorize Git mutations, live runs, connector writes, publication, or deployment. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
 
 # .NET Integration Validation
 
@@ -13,10 +13,10 @@ Use this skill when changing or validating a .NET integration, NuGet package con
 
 ## Choose the Validation Boundary
 
-- Apply the shared verification and authorization policy in the applicable AGENTS.md. When tests are requested, prefer focused unit or contract tests that observe the public behavior being changed.
+- Apply the shared verification and authorization policy in the applicable AGENTS.md. For behavior changes, prefer focused unit or contract tests that observe the public behavior being changed.
 - When a sibling package is unpublished, pack it into a repository-local package feed and restore the consumer against that feed; do not assume an unpublished version is externally available.
 - Keep generated `bin` and `obj` directories in their normal project locations. Redirect package output rather than intermediate build output.
-- When tests are requested, use loopback HTTP stubs for request routes, headers, serialization, null handling, deserialization, and invalid-input behavior before any network access.
+- For local HTTP contract coverage, use loopback HTTP stubs for request routes, headers, serialization, null handling, deserialization, and invalid-input behavior before any network access.
 
 ## Keep Live Tests Explicit
 
@@ -26,7 +26,7 @@ Use this skill when changing or validating a .NET integration, NuGet package con
 
 ## Verify and Report
 
-- Select the narrowest relevant restore/build checks using repository conventions; add or run tests only when requested under the shared verification policy. For focused .NET checks, prefer `--no-restore --disable-build-servers --maxcpucount:1` when compatible with the task.
+- Select the narrowest relevant restore/build checks using repository conventions; follow the recipient’s policy for writing and executing tests. For focused .NET checks, prefer `--no-restore --disable-build-servers --maxcpucount:1` when compatible with the task.
 - Run `git diff --check` after code or test changes.
 - Separate new failures from pre-existing warnings, incompatible projects, unavailable infrastructure, and intentionally skipped opt-in tests. Do not represent a successful local contract test as live-system validation.
 

@@ -5,7 +5,7 @@ description: Coordinate approval-gated, multi-agent software engineering from pr
 
 ## Recipient policy and authorization
 
-Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Installation and skill selection do not authorize tests, Git mutations, live runs, connector writes, publication, or deployment. Add or run tests only when the recipient explicitly requests them; report static checks and unrun verification separately. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
+Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Apply the recipient’s verification policy to writing and running tests. Report static checks and unrun verification separately. Installation and skill selection do not authorize Git mutations, live runs, connector writes, publication, or deployment. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
 
 # Engineering Subagent Pipeline
 
@@ -47,7 +47,7 @@ After approval, give the junior developer only the approved plan revision plus u
 
 Before handoff, the implementation owner checks changed code against the planned quality criteria, simplifies avoidable complexity, and reports any remaining concern with evidence. Necessary refactoring stays with that owner and preserves approved behavior and contracts.
 
-Require implementation handoffs to identify the entry point, consequential decisions and their evidence, changed behavior, and verification gaps using `change-explanation`. Apply the inline comment policy in `project-aware-coding` during implementation and remediation; keep those policies canonical rather than duplicating them in role prompts. This routine review guidance does not require the optional reviewer-teaching mode.
+Require implementation handoffs to identify the entry point, consequential decisions and their evidence, changed behavior, and verification gaps using `change-explanation`. Apply the behavior test sequencing and inline comment guidance in `project-aware-coding` during implementation and remediation. Include available before-and-after test evidence and any verification gaps in the handoff. This routine review guidance does not require the optional reviewer-teaching mode.
 
 ## 3. Select specialist reviews
 

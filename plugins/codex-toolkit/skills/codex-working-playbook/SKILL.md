@@ -5,11 +5,11 @@ description: Use when substantive work needs a structured task brief, checkpoint
 
 ## Recipient policy and authorization
 
-Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Installation and skill selection do not authorize tests, Git mutations, live runs, connector writes, publication, or deployment. Add or run tests only when the recipient explicitly requests them; report static checks and unrun verification separately. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
+Follow the recipient's current request, applicable project instructions, and existing authorization for the exact action and target. Apply the recipient’s verification policy to writing and running tests. Report static checks and unrun verification separately. Installation and skill selection do not authorize Git mutations, live runs, connector writes, publication, or deployment. Preserve user changes. Model recommendations never switch the active model; use current runtime capabilities and recipient model-selection policy without imposing a shared preference.
 
 # Codex Working Playbook
 
-The assistant derives and maintains a concise internal task brief from the user request and inspected context. Track only the outcome, acceptance conditions, invariants, scope, relevant identity, operating constraints, authorized actions, evidence, and consequential decisions that materially affect the work. Do not make the user fill out or restate a template. Surface a short brief only when it helps a decision or the user requests it; ask only for a consequential missing detail.
+The assistant derives and maintains a concise internal task brief from the user request and inspected context. Track only the outcome, acceptance conditions, invariants, scope, relevant identity, operating constraints, authorized actions, evidence, and consequential decisions that materially affect the work. Do not make the user fill out or restate a template. Surface a short brief only when it helps a decision or the user requests it; resolve consequential missing details using available evidence, then ask and follow up until each affected decision is concrete. Continue work that does not depend on those answers.
 
 Report investigation findings, evidence, and handoffs in the chat by default. Do not add investigation reports, task summaries, or handoff notes to project documentation unless the user requests a repository artifact or the work changes durable project guidance that belongs there. Keep temporary evidence in ignored task artifacts when needed, and link to it in chat.
 
